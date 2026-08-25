@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f1e8" />
+  <title>Orbit Pop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>orbit pop</span></div>
+      <div class="top-actions">
+        <div class="level-chip"><span class="eyebrow">LEVEL</span><strong id="levelValue">01</strong></div>
+        <button class="icon-button" id="soundButton" type="button" aria-label="Toggle sound" aria-pressed="true">◒</button>
+        <button class="icon-button" id="pauseButton" type="button" aria-label="Pause game">Ⅱ</button>
+      </div>
+    </header>
+
+    <section class="game-layout" aria-label="Orbit Pop game">
+      <aside class="score-rail">
+        <div class="score-block"><span class="eyebrow">SCORE</span><strong id="scoreValue">000000</strong></div>
+        <div class="divider"></div>
+        <div class="score-block"><span class="eyebrow">BEST</span><strong id="bestValue">000000</strong></div>
+        <div class="tip"><span class="tip-dot"></span><span>Connect 3 or more<br>to make them pop.</span></div>
+      </aside>
+
+      <div class="board-wrap">
+        <div class="board-head"><span id="stageLabel">STAGE 01 / WARM UP</span><span id="shotsLabel">SHOTS <b>∞</b></span></div>
+        <div class="canvas-frame">
+          <canvas id="gameCanvas" aria-label="Bubble shooter game board"></canvas>
+          <div class="overlay hidden" id="pauseOverlay"><div class="overlay-card"><span class="overlay-kicker">ORBIT POP</span><h1>Paused</h1><button class="primary-button" id="resumeButton" type="button">Resume play <span>→</span></button></div></div>
+          <div class="overlay hidden" id="resultOverlay"><div class="overlay-card"><span class="overlay-kicker" id="resultKicker">LEVEL COMPLETE</span><h1 id="resultTitle">Nice orbit.</h1><p id="resultMessage">You cleared the board.</p><button class="primary-button" id="resultButton" type="button">Next level <span>→</span></button></div></div>
+        </div>
+        <div class="controls-hint"><span>DRAG TO AIM</span><span class="hint-line"></span><span>TAP TO FIRE</span></div>
+      </div>
+
+      <aside class="next-rail">
+        <div class="next-bubble"><span class="eyebrow">NEXT</span><div class="bubble-preview" id="nextPreview"></div></div>
+        <div class="combo-card"><span class="eyebrow">COMBO</span><strong id="comboValue">x1</strong><div class="combo-meter"><span id="comboMeter"></span></div></div>
+      </aside>
+    </section>
+
+    <footer class="footer-bar"><span>MADE FOR SMALL SCREENS</span><span class="footer-center">AIM · MATCH · FLOAT</span><span>© 2024 ORBIT POP</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
